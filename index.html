@@ -25,12 +25,14 @@ a.sec:hover{background:#0f0f12!important;color:#ffffff!important;border-color:#0
 @media (prefers-reduced-motion:reduce){a.btn{transition:none}}
 
 a.banner:hover{opacity:.92}
+.hero-band a.sec:hover{background:#f8fafc!important;color:#020618!important;border-color:#f8fafc!important}
 </style>
+<link rel="stylesheet" href="/route.css">
 </head>
 <body>
 <div style="background:#ffffff;color:#0f0f12;font-size:13px;line-height:1.625;font-family:'Epilogue',ui-sans-serif,system-ui,sans-serif">
 
-<header style="height:64px;border-bottom:1px solid #e2e3e5;box-sizing:border-box">
+<header class="on-dark" style="height:64px;box-sizing:border-box">
 <div style="max-width:1152px;margin:0 auto;padding:0 24px;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
 <a href="/" style="font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;font-size:15px;font-weight:700;letter-spacing:-0.01em;text-decoration:none">Brian Oimoen</a>
 <nav aria-label="Primary" style="display:flex;gap:24px">
@@ -41,17 +43,38 @@ a.banner:hover{opacity:.92}
 </div>
 </header>
 
-<main style="max-width:1152px;margin:0 auto;padding:0 24px;box-sizing:border-box">
+<main>
 
-<section style="padding-top:96px">
-<p style="margin:0;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.2em;color:#006bed">UX Lead, Sub-Zero Group</p>
-<h1 style="box-sizing: border-box; border: 0px solid oklch(0.915 0.003 285); margin: 12px 0px 0px; padding: 0px; font-size: clamp(48px, 8vw, 72px); max-width: 896px; line-height: 0.95; --tw-leading: .95; --tw-font-weight: 800; --tw-tracking: -.025em; letter-spacing: -1.8px; color: oklch(0.17 0.005 285); background-color: oklch(1 0 0); outline: none !important; box-shadow: none !important">UX Lead who brings <span style="box-sizing: border-box; border: 0px solid oklch(0.915 0.003 285); margin: 0px; padding: 0px; --tw-gradient-position: to right in oklab; background-image: linear-gradient(to right, oklch(0.55 0.22 255) 0%, oklch(0.42 0.24 268) 100%); --tw-gradient-from: oklch(0.55 0.22 255); --tw-gradient-stops: to right in oklab, oklch(0.55 0.22 255) 0%, oklch(0.42 0.24 268) 100%; --tw-gradient-to: oklch(0.42 0.24 268); background-clip: text; color: rgba(0, 0, 0, 0)">clarity</span> to people and businesses.</h1>
-<p style="margin:24px 0 0;max-width:36rem;font-size:15px;line-height:1.625;color:#717174"><span style="color: oklch(0.55 0.005 285); font-family: &quot;Hanken Grotesk&quot;, ui-sans-serif, system-ui, sans-serif; background-color: oklch(1 0 0)">I lead UX strategy and execution for retail and commerce teams — reframing confusing experiences into clear, measurable ones. Most recently a retail locator redesign that drove a 55% year-over-year increase in conversion.</span></p>
+<div class="hero-band">
+<div style="max-width:1152px;margin:0 auto;padding:0 24px 72px;box-sizing:border-box">
+<section style="position:relative;padding-top:96px">
+<p class="coord" style="position:absolute;top:28px;right:0">43.0731° N / 89.4012° W</p>
+<p style="margin:0;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.2em;color:#2f7fff">UX Lead, Sub-Zero Group</p>
+<h1 style="font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;margin:12px 0 0;font-size:clamp(48px,8vw,72px);max-width:896px;line-height:0.95;font-weight:800;letter-spacing:-0.025em;color:#f8fafc">UX Lead who brings <span style="background-image:linear-gradient(to right,#2f7fff 0%,#8db4ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent">clarity</span> to people and businesses.</h1>
+<p style="margin:24px 0 0;max-width:36rem;font-size:15px;line-height:1.625;color:#90a1b9">I lead UX strategy and execution for retail and commerce teams — reframing confusing experiences into clear, measurable ones. Most recently a retail locator redesign that drove a 55% year-over-year increase in conversion.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
-<a class="pri btn" href="#work" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 24px;border-radius:999px;border:1px solid #006bed;background:#006bed;color:#fcfcfc;font-size:13px;font-weight:600;text-decoration:none">See selected work</a>
-<a class="sec btn" href="#contact" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 24px;border-radius:999px;border:1px solid #e2e3e5;background:#ffffff;font-size:13px;font-weight:600;text-decoration:none">Get in touch</a>
+<a class="pri btn" href="#work" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 24px;border-radius:999px;border:1px solid #005dd1;background:#005dd1;color:#fcfcfc;font-size:13px;font-weight:600;text-decoration:none">See selected work</a>
+<a class="sec btn" href="#contact" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 24px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);background:transparent;color:#f8fafc;font-size:13px;font-weight:600;text-decoration:none">Get in touch</a>
+</div>
+
+<div class="route" role="img" aria-label="The route of the retail locator project: research, decision, launch, and a 55% increase in conversion.">
+<svg class="route-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<defs><linearGradient id="route-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f7fff" stop-opacity="0.55"></stop><stop offset="0.6" stop-color="#2f7fff"></stop><stop offset="1" stop-color="#8db4ff"></stop></linearGradient></defs>
+<path class="route-lead" d="M0,76 H4"></path>
+<path class="route-path" d="M4,76 H40 C49,76 49,34 58,34 H97"></path>
+</svg>
+<ol class="route-stops" aria-hidden="true">
+<li class="route-stop" style="--x:4;--y:76;--i:0"><span class="node"></span><span class="stop-label"><span class="stop-num">01</span>Research</span></li>
+<li class="route-stop" style="--x:32;--y:76;--i:1"><span class="node"></span><span class="stop-label"><span class="stop-num">02</span>Decision</span></li>
+<li class="route-stop" style="--x:66;--y:34;--i:2"><span class="node"></span><span class="stop-label"><span class="stop-num">03</span>Launch</span></li>
+<li class="route-stop is-end" style="--x:97;--y:34;--i:3"><span class="node"></span><span class="stop-label"><span class="stop-metric">+55%</span><span class="stop-caption">Conversion, YoY</span></span></li>
+</ol>
 </div>
 </section>
+</div>
+</div>
+
+<div style="max-width:1152px;margin:0 auto;padding:0 24px;box-sizing:border-box">
 
 <section id="work" style="padding-top:96px">
 <div style="display:flex;flex-wrap:wrap;gap:16px 48px">
@@ -134,9 +157,10 @@ a.banner:hover{opacity:.92}
 </a>
 </section>
 
+</div>
 </main>
 
-<footer style="max-width:1152px;margin:96px auto 0;padding:24px 24px 48px;box-sizing:border-box;border-top:1px solid #e2e3e5;color:#717174;font-size:12px">© 2026 Brian Oimoen. Madison, Wisconsin.</footer>
+<footer style="max-width:1152px;margin:96px auto 0;padding:24px 24px 48px;box-sizing:border-box;border-top:1px solid #e2e3e5;color:#717174;font-size:12px">© 2026 Brian Oimoen. Madison, Wisconsin.<span class="coord foot-coord">43.0731° N / 89.4012° W</span></footer>
 
 </div>
 <script>

@@ -1,0 +1,126 @@
+/* Route-line visual language.
+   A few cues borrowed from maps and navigation: one thin blue route line,
+   small node markers, faint coordinate labels, a quiet grid, numbered stops
+   and callout leaders. Colors come from the Brian Oimoen design system. */
+
+:root{
+  --bg-dark:#020618;
+  --card-dark:#0f172b;
+  --fg-dark:#f8fafc;
+  --muted-dark:#90a1b9;
+  --primary:#006bed;
+  --primary-text-dark:#2f7fff;
+  --hairline:#e2e3e5;
+  --muted:#717174;
+  --lavender:#e4e2ff;
+  --indigo:#1f29cc;
+}
+
+/* Coordinate-style label */
+.coord{margin:0;font-size:10px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- Homepage: dark hero band ---------- */
+.hero-band{position:relative;isolation:isolate;overflow:hidden;background:var(--bg-dark);color:var(--fg-dark)}
+.hero-band::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(144,161,185,0.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(144,161,185,0.07) 1px,transparent 1px);
+  background-size:48px 48px;background-position:-1px -1px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 80% at 75% 35%,#000 15%,transparent 72%);
+          mask-image:radial-gradient(ellipse 75% 80% at 75% 35%,#000 15%,transparent 72%)}
+.hero-band::after{content:"";position:absolute;z-index:-1;pointer-events:none;right:-10%;bottom:-30%;width:70%;height:90%;
+  background:radial-gradient(closest-side,rgba(0,93,209,0.16),transparent)}
+.hero-band a:focus-visible{outline-color:#6a7282}
+header.on-dark{background:var(--bg-dark);color:var(--fg-dark);border-bottom:1px solid rgba(255,255,255,0.08)}
+header.on-dark a:focus-visible{outline-color:#6a7282}
+header.on-dark a.nav{color:var(--muted-dark)!important}
+header.on-dark a.nav:hover{color:var(--fg-dark)!important}
+.hero-band .coord{color:rgba(144,161,185,0.55)}
+
+/* ---------- The route ---------- */
+.route{position:relative;height:168px;margin-top:72px}
+.route-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.route-svg path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.route-lead{stroke:rgba(47,127,255,0.45);stroke-width:1.25;stroke-dasharray:3 5}
+.route-path{stroke:url(#route-grad);stroke-width:1.5}
+.route-stops{list-style:none;margin:0;padding:0}
+.route-stop{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%)}
+.node{position:absolute;left:0;top:0;width:9px;height:9px;box-sizing:border-box;border-radius:50%;transform:translate(-50%,-50%);
+  background:var(--bg-dark);border:1.5px solid var(--primary-text-dark)}
+.route-stop.is-end .node{width:11px;height:11px;border:0;background:var(--primary-text-dark);box-shadow:0 0 0 5px rgba(47,127,255,0.16)}
+.stop-label{position:absolute;left:-4px;top:16px;display:flex;flex-direction:column;gap:2px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.2em;color:var(--fg-dark);white-space:nowrap}
+.stop-num{font-weight:600;color:var(--muted-dark);letter-spacing:0.16em;font-variant-numeric:tabular-nums}
+.route-stop.is-end .stop-label{left:auto;right:-6px;top:auto;bottom:18px;align-items:flex-end;text-transform:none;letter-spacing:0}
+.stop-metric{font-family:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;font-size:32px;line-height:1;font-weight:800;letter-spacing:-0.025em;color:var(--fg-dark)}
+.stop-caption{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.16em;color:var(--muted-dark)}
+
+@media (max-width:639px){
+  .route{height:150px;margin-top:56px}
+  .stop-label{letter-spacing:0.12em;font-size:9px}
+  .stop-metric{font-size:26px}
+  .stop-caption{letter-spacing:0.1em;font-size:9px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .route-svg{animation:route-draw 1.8s cubic-bezier(.65,0,.35,1) .2s both}
+  .route-stop{animation:stop-in .5s ease both;animation-delay:calc(.35s + var(--i) * .38s)}
+}
+@keyframes route-draw{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -2% -20% 0)}}
+@keyframes stop-in{from{opacity:0}to{opacity:1}}
+
+/* ---------- Case study: journey map (sticky progress) ---------- */
+.journey-map{position:sticky;top:0;z-index:5;margin:48px -24px 0;padding:14px 24px 12px;
+  background:rgba(255,255,255,0.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.journey-map.is-stuck{border-bottom-color:var(--hairline)}
+.journey-map ol{position:relative;list-style:none;margin:0;padding:0;display:flex}
+.journey-map ol::before,.journey-map ol::after{content:"";position:absolute;left:10%;top:4px;height:0;border-top:1px dashed #b9c4d6}
+.journey-map ol::before{right:10%}
+.journey-map ol::after{width:calc(80% * var(--p,0));border-top:1.5px solid var(--primary);transition:width .15s linear}
+.journey-map li{position:relative;z-index:1}
+.journey-map li{flex:1 1 0;min-width:0;text-align:center}
+.journey-map a{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--muted)}
+.journey-map a:hover{color:#0f0f12}
+.journey-map .node{position:relative;transform:none;background:#fff;border-color:#b9c4d6;transition:background-color .2s,border-color .2s}
+.journey-map .is-reached .node{border-color:var(--primary)}
+.journey-map .is-current .node{background:var(--primary);border-color:var(--primary);box-shadow:0 0 0 4px rgba(0,107,237,0.14)}
+.journey-map .is-current a{color:#0f0f12}
+.j-label{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.16em;line-height:1.3}
+.j-label b{display:block;font-weight:600;color:var(--primary);letter-spacing:0.12em}
+@media (max-width:479px){.j-label{letter-spacing:0.08em;font-size:8.5px}}
+
+/* Stage marker beside a section heading */
+.stage-tag{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.18em;color:var(--muted);font-variant-numeric:tabular-nums}
+.stage-tag::before{content:"";width:7px;height:7px;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--primary)}
+.stage-tag::after{content:"";width:28px;border-top:1px dashed #b9c4d6}
+section[id^="stage-"]{scroll-margin-top:84px}
+
+/* Metrics connected by the route */
+.metric-route{position:relative;padding-top:22px}
+.metric-route::before{content:"";position:absolute;left:4px;right:-24px;top:4px;border-top:1px solid rgba(0,107,237,0.28)}
+.metric-route:last-child::before{right:0;border-top-style:dashed}
+.metric-route::after{content:"";position:absolute;left:0;top:0;width:9px;height:9px;box-sizing:border-box;border-radius:50%;background:#f7f7ff;border:1.5px solid var(--primary)}
+.metric-route.is-lead::after{background:var(--primary);box-shadow:0 0 0 4px rgba(0,107,237,0.14)}
+
+@media (max-width:767px){.metric-route::before{right:0}}
+
+/* ---------- Screenshot callouts ---------- */
+.shot{position:relative}
+.callout{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:0;height:0}
+.callout .pin{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:20px;height:20px;box-sizing:border-box;border-radius:50%;
+  background:var(--primary);color:#fcfcfc;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(0,107,237,0.16)}
+.callout .leader{position:absolute;top:0;border-top:1px solid var(--primary);width:var(--len,72px)}
+.callout .note{position:absolute;top:0;transform:translateY(-50%);width:max-content;max-width:200px;padding:8px 12px;border:1px solid var(--hairline);border-radius:8px;background:#fff;color:#0f0f12;font-size:11px;line-height:1.45;box-shadow:0 1px 2px rgba(15,15,18,0.06)}
+.callout.to-right .leader{left:10px}
+.callout.to-right .note{left:calc(10px + var(--len,72px))}
+.callout.to-left .leader{right:10px}
+.callout.to-left .note{right:calc(10px + var(--len,72px))}
+.callout-list{display:none;margin:16px 0 0;padding:0;list-style:none;font-size:12px;color:var(--muted)}
+.callout-list li{display:flex;gap:10px;margin-top:8px}
+.callout-list span{flex:none;width:18px;height:18px;border-radius:50%;background:var(--primary);color:#fcfcfc;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+@media (max-width:767px){
+  .callout .leader,.callout .note{display:none}
+  .callout-list{display:block}
+}
+
+/* Footer coordinates */
+.foot-coord{color:#a3a3a7;margin-left:8px}
